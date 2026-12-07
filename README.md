@@ -24,19 +24,17 @@ Developer -> GitHub -> Jenkins -> IIS (Windows Server)
 
 ```
 .
-├── public/            # Website files (index.html, style.css)
+├── public/            # Website files (index.html, style.css, script.js)
 ├── server.js          # Node.js server (local use)
 ├── package.json       # Project details and packages
 ├── package-lock.json  # Exact package versions
 ├── Jenkinsfile        # Pipeline definition
-├── Dockerfile         # Docker image instructions (not used in this flow)
-├── .dockerignore
 └── README.md
 ```
 
 ## 1. Run Locally
 
-**Requirements:** Node.js (LTS, Windows installer) and Git.
+**Requirement:** Node.js (LTS, Windows installer).
 
 Open PowerShell in the project folder, then run:
 
@@ -49,12 +47,6 @@ node server.js
 - `node server.js` starts the website.
 
 Open **http://localhost:3000** (use the port shown in the terminal if different). Press **Ctrl+C** to stop.
-
-If PowerShell says "running scripts is disabled", run this once and try again:
-
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
-```
 
 ## 2. Push to GitHub
 
@@ -70,7 +62,7 @@ git push
 ## 3. Prepare the Server (one time)
 
 **Jenkins machine:**
-- Node.js (Windows installer) installed
+- Node.js (LTS, Windows installer) installed
 - Git for Windows installed, with `C:\Program Files\Git\bin` in the system Path (the pipeline uses `sh`)
 - Jenkins restarted after installing both
 
@@ -151,16 +143,6 @@ IIS serves the `public` folder as a static site, so it needs no Node.js or `web.
 
 **For later changes:** edit files, then `git add .`, `git commit -m "..."`, `git push`, then **Build Now**.
 
-## Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| `npm: command not found` in Jenkins | Install Node.js for Windows and restart the Jenkins service |
-| `target ... is not a directory` | Create `C:\inetpub\MyPortfolio-NodeJS` (step 3) |
-| `Access denied` creating the folder | Open PowerShell as Administrator |
-| `Cannot find module 'express'` | Run `npm ci` in the project folder |
-| 403 or 401 on the IIS site | Grant read access: `icacls C:\inetpub\MyPortfolio-NodeJS /grant "IIS_IUSRS:(OI)(CI)RX" "IUSR:(OI)(CI)RX"` |
-| Old page after a build | Press Ctrl+F5 |
 
 ## Author
 
