@@ -16,8 +16,8 @@ pipeline {
 
     stage ('Deploy') {
       steps {
-      sh 'cp -r ./* C:/inetpub/MyPortfolio-NodeJS/'
-     // sh 'cd "$WORKSPACE" && cp -r ./* C:/inetpub/MyPortfolio-NodeJS/' 
+      sh 'cp -r ./* C:/inetpub/NodeJS-Website-CICD-Windows-Server/'
+     // sh 'cd "$WORKSPACE" && cp -r ./* C:/inetpub/NodeJS-Website-CICD-Windows-Server/' 
       }
     }
     
