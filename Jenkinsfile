@@ -29,7 +29,7 @@ pipeline {
             set PORT=8083
             set PM2_HOME=C:\\pm2
             set PM2=C:\\Users\\dell\\AppData\\Roaming\\npm\\pm2.cmd
-            call %PM2% restart portfolio-deploy --update-env || call %PM2% start server.js --name portfolio-deploy
+            call %PM2% restart Portfolio-nodeJS-deploy --update-env || call %PM2% start server.js --name Portfolio-nodeJS-deploy
             '''
         }
     }
