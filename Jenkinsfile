@@ -21,9 +21,13 @@ pipeline {
       }
     }
 
-    stage('Start App') {
+   stage('Start App') {
     steps {
-        bat 'cd /d C:\\inetpub\\NodeJS-Website-CICD-Windows-Server && (pm2 restart NodeJS-Website-CICD-Windows-Server || pm2 start server.js --name NodeJS-Website-CICD-Windows-Server)'
+        bat '''
+        cd /d C:\\inetpub\\NodeJS-Website-CICD-Windows-Server
+        set PM2=C:\\Users\\dell\\AppData\\Roaming\\npm\\pm2.cmd
+        call %PM2% restart NodeJS-Website-CICD-Windows-Server || call %PM2% start server.js --name NodeJS-Website-CICD-Windows-Server
+        '''
     }
 }
     
