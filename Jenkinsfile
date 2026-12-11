@@ -24,10 +24,14 @@ pipeline {
   stage('Start App') {
     steps { 
 
-          bat '''
-                set PATH=%PATH%;C:\\Users\\dell\\AppData\\Roaming\\npm
-                pm2 restart  Portfolio-nodeJS-deploy
-                '''
+        bat '''
+      
+        cd /d C:\\inetpub\\NodeJS-Website-CICD-Windows-Server
+        set PORT=3001
+        set PM2_HOME=C:\\pm2
+        set PM2=C:\\Users\\dell\\AppData\\Roaming\\npm\\pm2.cmd
+        call %PM2% restart Portfolio-nodeJS-deploy --update-env || call %PM2% start server.js --name Portfolio-nodeJS-deploy
+        '''
         }
     }
 }
