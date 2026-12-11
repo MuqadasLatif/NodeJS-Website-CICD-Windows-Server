@@ -37,4 +37,4 @@ pipeline {
 
 
 
-set PM2=C:\\Users\\dell\\AppData\\Roaming\\npm\\pm2.cmd  //mine   
+// set PM2=C:\\Users\\dell\\AppData\\Roaming\\npm\\pm2.cmd  
