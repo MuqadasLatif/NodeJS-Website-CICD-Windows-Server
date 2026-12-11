@@ -22,17 +22,15 @@ pipeline {
     }
 
   stage('Start App') {
+<<<<<<< HEAD
     steps {
       bat '''
-      set PATH=%PATH%;C:\\Users\\Mutahir Tayyab\\AppData\\Roaming\\npm
+      set PATH=%PATH%;C:\\Users\\dell\\AppData\\Roaming\\npm
       pm2 restart  NodeJS-Website-Portfolio
       '''
       }
+
     }
 }
 }
     
-
-
-
-
